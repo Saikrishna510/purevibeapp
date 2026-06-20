@@ -1,0 +1,179 @@
+{
+  "app_name": "PUREVIBE",
+  "personality": "6 Glass / Luxe",
+  "personality_one_liner": "A premium, cinematic water delivery experience combining deep oceanic navy, crisp aqua highlights, and elegant frosted glass surfaces.",
+  "color": {
+    "surface": "#050B14",
+    "onSurface": "#FFFFFF",
+    "surfaceSecondary": "#0B162C",
+    "onSurfaceSecondary": "#FFFFFF",
+    "surfaceTertiary": "#122343",
+    "onSurfaceTertiary": "#A0B3D6",
+    "surfaceInverse": "#FFFFFF",
+    "onSurfaceInverse": "#050B14",
+    "brand": "#00D4FF",
+    "brandPrimary": "#00D4FF",
+    "onBrandPrimary": "#011222",
+    "brandSecondary": "#009EBF",
+    "onBrandSecondary": "#FFFFFF",
+    "brandTertiary": "#0B364C",
+    "onBrandTertiary": "#B3EFFF",
+    "success": "#21C97A",
+    "onSuccess": "#002914",
+    "warning": "#F5A623",
+    "onWarning": "#3D2700",
+    "error": "#FF4D4D",
+    "onError": "#4D0000",
+    "info": "#3388FF",
+    "onInfo": "#001D4D",
+    "border": "#1A2E4C",
+    "borderStrong": "#33517A",
+    "divider": "#0F1E38"
+  },
+  "typography": {
+    "displayFontFamily": "Outfit",
+    "textFontFamily": "Plus Jakarta Sans",
+    "scale": {
+      "sm": 12,
+      "base": 14,
+      "lg": 16,
+      "xl": 20,
+      "2xl": 24
+    }
+  },
+  "spacing": {
+    "rule": "Generous, airy spacing to emphasize the premium feel. Maintain large margins (xl/24) at screen edges. Group elements intuitively with md (12) or lg (16) spacing.",
+    "xs": 4,
+    "sm": 8,
+    "md": 12,
+    "lg": 16,
+    "xl": 24,
+    "2xl": 32,
+    "3xl": 48
+  },
+  "radius_tokens": {
+    "sm": 6,
+    "md": 12,
+    "lg": 20,
+    "pill": 999
+  },
+  "shadow_tier": "0",
+  "navigation": "bottom_tabs",
+  "icon_set": "Phosphor",
+  "glassmorphism": {
+    "enabled": "true",
+    "do's": [
+      "Use expo-blur heavily for the bottom tab bar, featured product cards, sticky headers, and modal overlays.",
+      "Pair glass layers with a 0.5pt semi-transparent white border (rgba(255,255,255,0.15)) to define edges cleanly against dark backgrounds.",
+      "Ensure text on glass surfaces retains WCAG AAA contrast by using a solid translucent tint (e.g., rgba(11,22,44,0.75)) beneath the blur."
+    ],
+    "dont's": [
+      "Do not apply glassmorphism to body text regions, form input fields, or small chips.",
+      "Do not stack more than two glass layers simultaneously on the screen."
+    ]
+  },
+  "platform_libraries": {
+    "glass": {
+      "ios": "expo-glass-effect",
+      "android": "expo-blur",
+      "low_end_android_fallback": "solid surfaceSecondary"
+    },
+    "image": "expo-image",
+    "blur": "expo-blur",
+    "bottom_sheet": "@gorhom/bottom-sheet",
+    "animation": "react-native-reanimated",
+    "gesture": "react-native-gesture-handler"
+  },
+  "screens": [
+    {
+      "name": "Splash",
+      "purpose": "Introduce the brand with a cinematic water splash and premium wordmark.",
+      "states": {
+        "loading": "Full-bleed background image of dark navy water splash. PUREVIBE text fading in.",
+        "empty": "N/A",
+        "error": "N/A"
+      },
+      "layout": "Use 'splash_bg' as absolute fill. Top-to-bottom dark gradient scrim so the logo pops. Center the 'PUREVIBE' text (Outfit, 2xl, tracking wide). Incorporate a Reanimated subtle floating/ripple effect on the typography."
+    },
+    {
+      "name": "Home",
+      "purpose": "Showcase featured banners and quick access to standard water products.",
+      "states": {
+        "loading": "Shimmer placeholders for banners and product grid.",
+        "empty": "No products available at the moment.",
+        "error": "Unable to load the catalog. [Retry Button]"
+      },
+      "layout": "Sticky glass header with User greeting and Cart icon. Hero section: Large promotional banner ('home_banner') using expo-image with a heavy bottom gradient scrim (transparent to surfaceInverse) and overlapping Aqua CTA. Below: A 2-column grid for products (250ml, 500ml, 1L, 20L). Each card uses glassmorphism: a translucent background, 0.5pt white border, displaying the bottle image, title, and a pill-shaped Aqua 'Add' button."
+    },
+    {
+      "name": "ProductDetails",
+      "purpose": "Focus on the purity and premium quality of a single product before adding to cart.",
+      "states": {
+        "loading": "Skeleton UI for image and content.",
+        "empty": "Product not found.",
+        "error": "Failed to load product details. [Retry Button]"
+      },
+      "layout": "Cinematic layout. Upper 50% of screen is the product image ('bottle_glass' or 'bottle_20L') extending edge-to-edge. A glassmorphic Bottom Sheet covers the lower half containing product title, size (1L, 20L), price, description, and quantity selector. Fixed at the bottom: A full-width Aqua Blue sticky primary CTA ('Add to Cart')."
+    },
+    {
+      "name": "CartCheckout",
+      "purpose": "Review items, collect user details, and confirm order via COD or WhatsApp.",
+      "states": {
+        "loading": "Spinner centered on screen.",
+        "empty": "Your cart is thirsty. Add some Purevibe water! [Shop Now CTA]",
+        "error": "Failed to process checkout. [Retry Button]"
+      },
+      "layout": "List of cart items as horizontal glass cards (thumbnail, title, price, +/-). Below: A single-column form (Name, Mobile, Address) with labels above inputs (inputs use surfaceTertiary background, no glass). Payment Method: 'Cash on Delivery' selected by default in a bordered card. Bottom sticky area: Two buttons. A primary Aqua CTA ('Confirm Order') and a secondary outlined CTA or dedicated WhatsApp CTA (using #25D366 for recognition) to 'Order via WhatsApp'."
+    },
+    {
+      "name": "ProfileHistory",
+      "purpose": "Manage customer profile and view past orders.",
+      "states": {
+        "loading": "Skeleton rows for order history.",
+        "empty": "No past orders yet. Time to hydrate!",
+        "error": "Unable to load profile data."
+      },
+      "layout": "Header with 'ambient_water' background, heavy dark scrim, and user initials avatar. Section below: 'Active Orders' (highlighted glass cards showing status like 'Out for Delivery'), followed by a list of 'Past Orders' (date, items, total, reorder button). Tab bar visible at the bottom."
+    },
+    {
+      "name": "AdminDashboard",
+      "purpose": "Manage sales, view customer orders, and update statuses.",
+      "states": {
+        "loading": "Centered spinner.",
+        "empty": "No orders in the system yet.",
+        "error": "Failed to sync admin data. [Retry Button]"
+      },
+      "layout": "Command-center vibe but retaining the premium dark theme. Top row: Key metrics (Total Sales, Pending Deliveries) in glass cards. Main section: List of incoming orders. Tapping an order opens a bottom sheet to change status (Pending -> Processing -> Out for Delivery -> Delivered). Includes a tab to switch to 'Customer Management'."
+    }
+  ],
+  "images": {
+    "splash_bg": {
+      "url": "https://images.pexels.com/photos/1582619/pexels-photo-1582619.jpeg",
+      "alt": "Dark navy water splash in motion"
+    },
+    "home_banner": {
+      "url": "https://images.unsplash.com/photo-1773802445711-24033cef3941",
+      "alt": "Aqua water ripples under sunlight"
+    },
+    "bottle_glass": {
+      "url": "https://images.pexels.com/photos/31012800/pexels-photo-31012800.jpeg",
+      "alt": "Premium minimalist glass water bottles"
+    },
+    "bottle_20L": {
+      "url": "https://images.pexels.com/photos/7262739/pexels-photo-7262739.jpeg",
+      "alt": "Refilling from a 20L water dispenser jar"
+    },
+    "ambient_water": {
+      "url": "https://images.pexels.com/photos/7480374/pexels-photo-7480374.jpeg",
+      "alt": "Abstract dark navy water ripples"
+    }
+  },
+  "instructions_to_main_agent": [
+    "Adhere strictly to the requested Deep Navy Blue (#050B14), Aqua Blue (#00D4FF), and White (#FFFFFF) palette. The design operates in a dark mode context by default to achieve a 'Luxe/Cinematic' feel.",
+    "Utilize glassmorphism (expo-blur) extensively on the home screen cards, product bottom sheets, tab bar, and headers. Ensure all glass cards include a 0.5pt subtle white border (rgba(255,255,255,0.15)) to add definition.",
+    "Implement the splash screen water animation. You can use 'react-native-reanimated' for subtle scaling/fading on the background image or logo to simulate a 'water splash' entry effect.",
+    "Forms on the Checkout page must not use glassmorphism—use solid 'surfaceTertiary' for input backgrounds to maximize usability. Ensure the WhatsApp button is visibly distinct (using WhatsApp green or brand CTA styling) as requested in the brief.",
+    "For the Admin Panel, build it as a separate navigation stack accessible via an 'Admin' button on the profile page, or as a completely separate root flow depending on the auth architecture. Use the same premium UI but denser data layouts.",
+    "Always apply a vertical gradient scrim (transparent to surfaceInverse) over background images when overlaying text (e.g., Splash, Home Banner, Profile header)."
+  ]
+}
