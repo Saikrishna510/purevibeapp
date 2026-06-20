@@ -65,4 +65,4 @@ export const images = {
   ambient_water: "https://images.pexels.com/photos/7480374/pexels-photo-7480374.jpeg",
 };
 
-export const WHATSAPP_NUMBER = "+919999999999"; // placeholder
+export const WHATSAPP_NUMBER = "+917330722338";
